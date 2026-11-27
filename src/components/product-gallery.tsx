@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { Product } from "@/config/products";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 import { CategoryGlyph } from "./ui/glyphs";
 
 export function ProductGallery({ product: p }: { product: Product }) {
@@ -30,14 +30,14 @@ export function ProductGallery({ product: p }: { product: Product }) {
               aria-label={`Ver imagen ${i + 1}`}
               className={cn("relative size-16 overflow-hidden rounded-xl border sm:size-20", i === active ? "border-accent" : "border-line opacity-60 hover:opacity-100")}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+              <Image src={asset(src)} alt="" fill sizes="80px" className="object-cover" />
             </button>
           ))}
         </div>
       )}
       <div className="relative aspect-square flex-1 overflow-hidden rounded-3xl border border-line bg-surface">
         <Image
-          src={images[active]}
+          src={asset(images[active])}
           alt={`${p.brand} ${p.name}`}
           fill
           priority

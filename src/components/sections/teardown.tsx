@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { site } from "@/config/site";
+import { asset } from "@/lib/utils";
 
 /**
  * Patrón "Scroll-Locked Video Hero": la sección queda fija mientras el scroll
@@ -110,8 +111,8 @@ function ScrubVideo({ progress, src, poster }: { progress: MotionValue<number>; 
   return (
     <video
       ref={video}
-      src={src}
-      poster={poster ?? undefined}
+      src={asset(src)}
+      poster={poster ? asset(poster) : undefined}
       muted
       playsInline
       preload="auto"

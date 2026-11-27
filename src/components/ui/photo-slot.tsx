@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 import { CategoryGlyph } from "./glyphs";
 import type { CategoryId } from "@/config/products";
 
@@ -22,7 +22,7 @@ export function PhotoSlot({ src, alt, hint, glyph = "workshop", className, sizes
   if (src) {
     return (
       <div className={cn("relative overflow-hidden", className)}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={asset(src)} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     );
   }

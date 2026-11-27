@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/config/products";
-import { formatPrice } from "@/lib/utils";
+import { asset, formatPrice } from "@/lib/utils";
 import { CategoryGlyph } from "./ui/glyphs";
 
 export function ProductCard({ product: p }: { product: Product }) {
@@ -11,7 +11,7 @@ export function ProductCard({ product: p }: { product: Product }) {
       <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-surface">
         {p.images[0] ? (
           <Image
-            src={p.images[0]}
+            src={asset(p.images[0])}
             alt={`${p.brand} ${p.name}`}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

@@ -8,7 +8,7 @@ import { Minus, Plus, X, Trash2, QrCode, CreditCard } from "lucide-react";
 import { getProduct } from "@/config/products";
 import { site } from "@/config/site";
 import { orderMessage, useCart } from "@/lib/cart";
-import { formatPrice, waLink } from "@/lib/utils";
+import { asset, formatPrice, waLink } from "@/lib/utils";
 import { WhatsAppIcon } from "./ui/icons";
 import { CategoryGlyph } from "./ui/glyphs";
 
@@ -89,7 +89,7 @@ export function CartDrawer() {
                       <li key={`${line.slug}-${i}`} className="flex gap-3">
                         <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-surface-2 text-muted">
                           {p.images[0] ? (
-                            <Image src={p.images[0]} alt={p.name} fill sizes="80px" className="object-cover" />
+                            <Image src={asset(p.images[0])} alt={p.name} fill sizes="80px" className="object-cover" />
                           ) : (
                             <CategoryGlyph id={p.category} className="absolute inset-0 m-auto size-10 opacity-60" />
                           )}
@@ -163,7 +163,7 @@ export function CartDrawer() {
                     <div className="flex gap-4">
                       <div className="relative size-28 shrink-0 overflow-hidden rounded-xl bg-white/5">
                         {site.payments.yape.qr ? (
-                          <Image src={site.payments.yape.qr} alt="QR de Yape" fill sizes="112px" className="object-contain" />
+                          <Image src={asset(site.payments.yape.qr)} alt="QR de Yape" fill sizes="112px" className="object-contain" />
                         ) : (
                           <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-[10px] uppercase tracking-widest text-muted">
                             QR de Yape del negocio

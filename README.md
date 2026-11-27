@@ -62,3 +62,12 @@ Cuando todo sea real, pon `demo: false` en `site.ts` para ocultar las etiquetas 
 - `prefers-reduced-motion`: desactiva Lenis, parallax, contadores y el scroll bloqueado (muestra el despiece estático).
 - `next/image` sirve AVIF/WebP con lazy-load; solo el hero se carga con prioridad.
 - Todo el sitio se prerenderiza como HTML estático.
+
+## Publicar en GitHub Pages
+
+El workflow `.github/workflows/pages.yml` publica la web en cada push a `main`
+(exportación estática en `/<nombre-repo>/`). En Pages no hay servidor, así que
+Mercado Pago queda desactivado; WhatsApp y Yape funcionan igual.
+Activa Pages en *Settings → Pages → Source: GitHub Actions*.
+
+Prueba local del export: `GITHUB_PAGES=true npm run build` (genera `out/`).

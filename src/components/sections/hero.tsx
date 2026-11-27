@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { site } from "@/config/site";
-import { waLink } from "@/lib/utils";
+import { asset, waLink } from "@/lib/utils";
 import { ShineButton } from "../ui/shine-button";
 import { WhatsAppIcon } from "../ui/icons";
 import { BikeLine } from "../ui/glyphs";
@@ -56,7 +56,7 @@ export function Hero() {
       >
         {site.hero.bikeImage ? (
           <Image
-            src={site.hero.bikeImage}
+            src={asset(site.hero.bikeImage)}
             alt={`Moto en el taller de ${site.brand.name}`}
             width={1800}
             height={1000}

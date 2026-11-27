@@ -17,3 +17,9 @@ export function formatPrice(value: number) {
 export function waLink(message: string = site.messages.general) {
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+/** Antepone el basePath (GitHub Pages) a rutas de /public. */
+export function asset(path: string) {
+  if (/^(https?:)?\/\//.test(path)) return path;
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}
