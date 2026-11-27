@@ -20,7 +20,7 @@ export const site = {
     tagline: "Taller & Moto Store",
     city: "Arequipa",
     country: "PE",
-    url: "https://www.tu-dominio.pe",
+    url: "https://diegonovar.github.io/PlantillaMotos1",
   },
 
   /** Color de acento (cualquier color CSS). */
